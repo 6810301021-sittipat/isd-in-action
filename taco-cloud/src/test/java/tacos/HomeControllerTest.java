@@ -10,22 +10,38 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.context.annotation.Import;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
+
 
 import tacos.data.IngredientRepository;
 import tacos.data.OrderRepository;
+import tacos.data.UserRepository;
+import tacos.security.SecurityConfig;
 
 @WebMvcTest
+@Import(SecurityConfig.class)
 public class HomeControllerTest {
 
   @Autowired
   private MockMvc mockMvc;
   
+  // Note: Most of these mocks are here to avoid autowiring issues. They aren't
+  //       actually used in the course of the home page test, so their behavior
+  //       isn't important. They just need to exist so autowiring can take place.
+
   @MockitoBean
   private IngredientRepository ingredientRepository;
 
   @MockitoBean
   private OrderRepository orderRepository;
+
+  @MockitoBean
+  private UserRepository userRepository;
+  
+  @MockitoBean
+  private PasswordEncoder passwordEncoder;
 
   @Test
   public void testHomePage() throws Exception {
