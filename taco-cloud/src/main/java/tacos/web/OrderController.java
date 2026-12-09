@@ -30,7 +30,8 @@ public class OrderController {
   }
 
   @GetMapping("/current")
-  public String orderForm(@AuthenticationPrincipal User user,
+  public String orderForm(
+      @AuthenticationPrincipal User user,
       @ModelAttribute TacoOrder order) {
     if (order.getDeliveryName() == null) {
       order.setDeliveryName(user.getFullname());
@@ -47,15 +48,14 @@ public class OrderController {
     if (order.getDeliveryZip() == null) {
       order.setDeliveryZip(user.getZip());
     }
-
     return "orderForm";
   }
 
-  @PostMapping
+@PostMapping
   public String processOrder(@Valid TacoOrder order, Errors errors,
       SessionStatus sessionStatus,
       @AuthenticationPrincipal User user) {
-
+      
     if (errors.hasErrors()) {
       return "orderForm";
     }
